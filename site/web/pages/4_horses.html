@@ -1,0 +1,20 @@
+  <!-- ===== horses ===== -->
+  <section id="tab-horses" hidden>
+    <h2>馬の分析</h2>
+    <p class="lead">直近1か月と今週の出走馬（<span id="hsN" class="num"></span>）の成績です。馬の名前を入れるか、開催日・場所・レースを選んで、出走馬から選んでください。</p>
+    <div class="picker">
+      <div class="pk-row"><label class="pk-lab" for="hsQ">馬の名前</label><div><input id="hsQ" list="hsList" autocomplete="off" placeholder="例: クロワデュノール"><datalist id="hsList"></datalist> <span class="down" id="hsMsg" style="font-size:13px"></span></div></div>
+      <div class="pk-row"><span class="pk-lab">開催日</span><div class="pk-opts" id="hsDay"></div></div>
+      <div class="pk-row"><span class="pk-lab">場所</span><div class="pk-opts" id="hsPlace"></div></div>
+      <div class="pk-row"><span class="pk-lab">レース</span><div class="pk-opts hs-races" id="hsRace"></div></div>
+      <div class="pk-row"><span class="pk-lab">出走馬</span><div style="min-width:0"><div class="muted" id="hsRaceName" style="font-size:13px;margin:4px 0 6px"></div><div class="mg-chips" id="hsChips" role="group" aria-label="出走馬から選ぶ"></div></div></div>
+    </div>
+    <div class="jump" data-jump></div>
+    <div class="split rev"><div class="sec"><div class="sec-head"><h3>成績</h3></div><div id="hsHead"></div></div>
+    <div class="sec"><div class="sec-head"><h3>AIの予想とメモ</h3><span class="muted">このサイトに載っているレース</span></div><div id="hsPred"></div></div></div>
+    <div class="sec"><div class="sec-head"><h3>馬場を引いたタイム指数</h3><span class="muted">その日の馬場の速さを差し引いて、同じコースの過去の平均より何%速かったか。塗りつぶしは1着</span></div><div class="chartbox" id="hsChart"></div></div>
+    <div class="sec"><div class="sec-head"><h3>近走</h3><span class="muted">新しい順に8走まで。着差は勝ち馬とのタイム差（秒）、勝ったときはマイナス</span></div><div id="hsRuns"></div></div>
+    <div class="sec"><div class="sec-head"><h3>条件別の成績</h3><span class="muted">3着内率が通算より15ポイント以上高い・低い条件に色。3走未満は薄く表示</span></div><div class="gridw" style="--w:420px" id="hsTables"></div></div>
+    <div class="note">地方・海外の走も含みます。指数はJRAの平地だけで、距離は違っても同じものさしですが、芝とダートの間では比べられません。クラスの差は引いていないので、上のクラスの馬ほど高く出ます。まだ正式に取り込めていない11月21〜23日の走は、通過・上り・指数がありません。</div>
+  </section>
+

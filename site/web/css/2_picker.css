@@ -1,0 +1,13 @@
+/* picker */
+.picker{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.pk-row{display:flex;gap:10px;align-items:flex-start}
+.pk-lab{flex:none;width:52px;font-size:12px;color:var(--muted);padding-top:6px}
+.pk-opts{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.pk-opts button{border-radius:999px;padding:4px 14px}
+.pk-opts button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pk-races{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;flex:1;min-width:0}
+.pk-races button{text-align:left;border-radius:8px;padding:6px 10px;display:grid;gap:0;line-height:1.35;min-width:0}
+.pk-races button b{font:15px var(--f-display)}
+.pk-races button span{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-races button[aria-pressed="true"]{border:2px solid var(--ink);padding:5px 9px;background:var(--sunk)}
+@media (max-width:560px){.pk-row{flex-direction:column;gap:4px}.pk-lab{padding-top:0}.pk-races{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}

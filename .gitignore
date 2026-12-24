@@ -1,0 +1,63 @@
+# 全部を除外して、今使っているコードだけを許可する（データ・学習済みモデル・取得用コードは入れない）
+/*
+!/.gitignore
+!/README.md
+!/common/
+!/v3_0_8/
+!/site/
+
+# 対応表
+/common/*
+!/common/data/
+/common/data/*
+!/common/data/mapping/
+
+# 本番のモデル
+/v3_0_8/*
+!/v3_0_8/src/
+/v3_0_8/src/*
+!/v3_0_8/src/betting.py
+!/v3_0_8/src/calib_fix.py
+!/v3_0_8/src/feature_engineering.py
+!/v3_0_8/src/foreign_fill.py
+!/v3_0_8/src/horse_memo.py
+!/v3_0_8/src/odds_features.py
+!/v3_0_8/src/oikiri_features.py
+!/v3_0_8/src/pl_features.py
+!/v3_0_8/src/pl_model.py
+!/v3_0_8/src/predict.py
+!/v3_0_8/src/predict_top3.py
+!/v3_0_8/src/preprocessig.py
+!/v3_0_8/src/track_features.py
+!/v3_0_8/src/train.py
+!/v3_0_8/exp/
+/v3_0_8/exp/*
+!/v3_0_8/exp/rebuild.py
+
+# 本番の設定（モデルを切り替えたら pl_columns の名前もここに足す）
+!/v3_0_8/data/
+/v3_0_8/data/*
+!/v3_0_8/data/03train/
+/v3_0_8/data/03train/*
+!/v3_0_8/data/03train/current.json
+!/v3_0_8/data/03train/calib_fix.json
+!/v3_0_8/data/03train/best_params*.json
+!/v3_0_8/data/03train/bet_plan.json
+!/v3_0_8/data/03train/bet_strategy.json
+!/v3_0_8/data/03train/pl_columns_v308j.json
+!/v3_0_8/data/03train/pl_columns_v308k.json
+
+# サイト
+/site/*
+!/site/README.md
+!/site/build_site.py
+!/site/public_site.py
+!/site/make_videos.py
+!/site/publish.ps1
+!/site/parts/
+!/site/web/
+!/site/columns/
+!/site/content/
+
+__pycache__/
+*.pyc

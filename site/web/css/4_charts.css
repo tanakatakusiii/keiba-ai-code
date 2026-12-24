@@ -1,0 +1,30 @@
+/* margin chart */
+.mg-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.mg-chips button{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 10px 3px 4px;border-radius:999px}
+.mg-chips button[aria-pressed="true"]{border-color:var(--ink);font-weight:700}
+.mg-chips .dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--line)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:6px 8px;border-radius:6px;white-space:nowrap;z-index:3}
+.mg-tip{white-space:normal;min-width:190px}
+details.more summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:6px}
+/* replay */
+.rp-controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px}
+.rp-controls input[type=range]{flex:1;min-width:160px;accent-color:var(--accent)}
+.rp-pane{border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
+.rp-pane h4{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+canvas{width:100%;height:auto;display:block;aspect-ratio:16/10;max-width:100%}
+.phase{font:600 13px var(--f-num);color:var(--muted)}
+.rp-video{margin-bottom:12px}
+.rp-video-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:13px;font-weight:700;margin-bottom:6px}
+.rp-video video{width:100%;max-width:100%;aspect-ratio:16/9;display:block;background:#000;border-radius:6px}
+.orders{display:grid;gap:4px;font-size:13px;margin-top:6px}
+.orders div{display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.orders .lab{width:48px;color:var(--muted);flex:none}
+/* charts */
+.chartbox{position:relative;min-width:0}
+.chartbox svg{width:100%;height:auto;display:block}
+.chartbox h4{margin:0 0 4px;font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin-bottom:8px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px}
+.sw-win{background:var(--accent)}.sw-top3{background:var(--accent-soft)}
+.sw-avg{height:0;border-top:2px dashed var(--muted);border-radius:0;width:16px}

@@ -1,0 +1,99 @@
+/* ===== スマホ版（幅640px以下のときだけ効く。パソコンの表示は変わらない） ===== */
+@media (max-width:640px){
+  body{margin:0;font-size:15px;-webkit-text-size-adjust:100%}
+  .wrap{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+
+  /* 上の帯: 1行にまとめる */
+  .bar{flex-wrap:nowrap;padding-block:8px;min-height:44px}
+  .brand{font-size:16px;white-space:nowrap}
+  .brand small{display:none}
+  .cur{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+  /* メニュー: 画面の下に固定 */
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:8;gap:0;overflow:visible;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line)}
+  nav a{flex:1 1 0;min-width:0;min-height:46px;display:grid;place-items:center;align-content:center;line-height:0;padding:0 2px;border-radius:8px;font-size:0;text-align:center}
+  nav a::after{font-size:12px;line-height:1.2}
+  nav a[data-tab="race"]::after{content:"レース"}
+  nav a[data-tab="losers"]::after{content:"負けて強い"}
+  nav a[data-tab="horses"]::after{content:"馬"}
+  nav a[data-tab="jockeys"]::after{content:"騎手"}
+  nav a[data-tab="stats"]::after{content:"データ"}
+  nav a[data-tab="calib"]::after{content:"精度"}
+  nav a[data-tab="losers"]{flex-grow:1.4}
+  footer{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+  main{padding-block:10px 24px}
+  h2{font-size:21px}
+  .rh-title{font-size:23px}
+  .sec{padding:12px;margin-bottom:12px}
+  .sec-head .spacer{display:none}
+
+  /* 日付・場所・レースの選択: 横に1列で流す */
+  .picker{padding:10px 12px;gap:8px;grid-template-columns:minmax(0,1fr)}
+  .pk-row{flex-direction:column;gap:3px;min-width:0}
+  .pk-row>*{width:100%}
+  .pk-lab{width:auto;padding-top:0}
+  .pk-opts,.pk-races{display:flex;flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px;scrollbar-width:none}
+  .pk-opts::-webkit-scrollbar,.pk-races::-webkit-scrollbar,.jump::-webkit-scrollbar{display:none}
+  .pk-opts button{flex:none;min-height:38px;white-space:nowrap}
+  .pk-races{flex:none}
+  .pk-races button{flex:none;width:148px}
+  #hsQ,select{font-size:16px;min-height:40px}
+  #hsQ{width:100%}
+  #hsChips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #hsChips button{min-height:36px;overflow:hidden;white-space:nowrap}
+  .jump{scrollbar-width:none;top:calc(env(safe-area-inset-top,0px) + 44px)}
+  .jump button{min-height:36px}
+
+  /* 並び順などの切り替え */
+  .seg{display:flex;width:100%}
+  .seg button{flex:1;min-height:38px;padding:3px 4px;font-size:12px}
+
+  /* 出走表: 1頭ごとのカードにする */
+  .entries,.entries tbody{display:block}
+  .entries thead{display:none}
+  .entries tr{display:grid;grid-template-columns:26px auto auto auto minmax(0,1fr) 74px;grid-template-rows:auto 1fr auto;gap:3px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+  .entries tbody tr:last-child{border-bottom:0}
+  .entries td{display:block;padding:0;border:0;min-width:0}
+  .entries td:nth-child(1){grid-area:1/1;align-self:start}
+  .entries td:nth-child(2){grid-area:2/1;width:22px;text-align:center;align-self:start}
+  .entries td:nth-child(3){grid-area:1/2/3/6;width:auto;min-width:0;align-self:start}
+  .entries td:nth-child(3) .jklink.nm,.entries td:nth-child(3)>b{font-size:16px}
+  .entries td:nth-child(4){grid-area:3/2;font-size:13px}
+  .entries td:nth-child(5){grid-area:1/6;font-size:17px;font-weight:600}
+  .entries td:nth-child(6){grid-area:2/6;font-size:13px;align-self:start}
+  .entries td:nth-child(5)::before,.entries td:nth-child(6)::before{display:block;font:500 11px var(--f-body);color:var(--muted)}
+  .entries td:nth-child(5)::before{content:"3着内率"}
+  .entries td:nth-child(6)::before{content:"勝率"}
+  .entries td:nth-child(7){grid-area:3/3;font-size:13px}
+  .entries td:nth-child(8){grid-area:3/6;text-align:right}
+  .entries td:nth-child(9){grid-area:3/4;font-size:13px}
+  .entries td:nth-child(10){grid-area:3/5;font-size:13px;text-align:left}
+  .entries td.ran::after{content:"着"}
+  .entries td.gapped::after{content:"秒差"}
+  .entries td.none{display:none}
+  .entries tbody tr.on td:first-child{box-shadow:none}
+  .entries tbody tr.on{box-shadow:inset 3px 0 0 var(--sel,var(--ink));padding-left:8px}
+  .entries tbody tr:hover{background:none}
+
+  /* 横に長い表: 左端の列を残して横に流す */
+  .tblwrap{scrollbar-width:thin}
+  table:not(.entries){font-size:13px}
+  table:not(.entries) :is(th,td){padding:7px 6px}
+  table:not(.entries) :is(th,td):first-child{position:sticky;left:0;z-index:1;background:var(--bg)}
+  .sec table:not(.entries) :is(th,td):first-child{background:var(--surface)}
+  tr.few td{opacity:1;color:var(--muted)}
+  td .bar-in{display:none}
+
+  /* 数字の四角・傾向・カード */
+  .tiles,.split .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .tile{padding:8px 10px}
+  .tile .v,.split .tile .v{font-size:20px}
+  .traits>div{grid-template-columns:72px auto minmax(0,1fr);gap:4px 10px}
+  .gauge{gap:2px}
+  .gauge i{width:12px}
+  .traits .v small{display:block;margin-left:0}
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .podium{min-width:0}
+  .legend{font-size:12px;gap:4px 12px}
+  .tip{max-width:min(240px,80vw);white-space:normal}
+}

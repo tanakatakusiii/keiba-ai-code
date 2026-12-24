@@ -1,0 +1,14 @@
+  <!-- ===== jockeys ===== -->
+  <section id="tab-jockeys" hidden>
+    <h2>騎手</h2>
+    <p class="lead" id="jkLead"></p>
+    <div class="sec-head"><label for="jkSel" class="muted">騎手を選ぶ</label><select id="jkSel"></select></div>
+    <div class="jump" data-jump></div>
+    <div class="stack"><div class="sec"><div class="sec-head"><h3>成績</h3></div><div id="jkHead"></div></div>
+    <div class="sec"><div class="sec-head"><h3>傾向</h3><span class="muted">見込みとの差どうしの比較。2ポイント未満は差なし</span></div><div class="traits" id="jkTraits"></div><p class="muted" style="font-size:12px;margin:6px 0 0">両方100騎乗以上のときだけ判定。差が5ポイント未満は「やや」。</p></div></div>
+    <div class="sec"><div class="sec-head"><h3>コースの得意・苦手</h3><span class="muted">20騎乗以上。騎乗が少ないほど控えめに評価した順</span></div><div id="jkCourse"></div></div>
+    <div class="sec"><div class="sec-head"><h3>条件別の成績</h3><span class="muted">20騎乗未満の行は薄く表示（偶然の影響が大きい）</span></div><div id="jkTables"></div></div>
+    <div class="sec"><div class="sec-head"><h3>重賞勝ち</h3><span class="muted">新しい順に20件まで（障害を含む）</span></div><div id="jkGraded"></div></div>
+    <div class="note">回収率は過去の結果で、100%を超えていても、騎乗が少なければ大穴1回の影響です。買い目の根拠にはなりません。騎手の条件別の成績は、AIに入れても予想の精度が上がらなかったため、予想には使っていません（直近1年・重賞・前年の成績は使っています）。</div>
+  </section>
+

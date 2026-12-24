@@ -1,0 +1,26 @@
+  <!-- ===== stats ===== -->
+  <section id="tab-stats" hidden>
+    <h2>全体のデータ</h2>
+    <p class="lead" id="stLead"></p>
+    <div class="note" style="margin-bottom:14px">脚質は、そのレースで実際にとった位置（最初のコーナーで先頭なら逃げ、最後のコーナーで前から1/3以内なら先行、2/3以内なら差し、それより後ろは追込）です。レース前には分からない結果なので、逃げ・先行の数字は高く出ます。人気はオッズ（市場）の数字で、AIの予想には使っていません。比べるための参考です。</div>
+    <div class="sec">
+      <div class="sec-head"><h3>コース別</h3><select id="stCourse" aria-label="コース"></select><span class="muted num" id="stCourseN"></span></div>
+      <div id="stBody"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-head"><h3>馬場状態と脚質</h3><span class="muted">脚質別の勝率。色が濃いほど高い</span></div>
+      <div class="tblwrap"><table id="stGoing" class="heat"></table></div>
+    </div>
+    <div class="grid2">
+      <div class="sec"><div class="sec-head"><h3>上がり3ハロンの順位</h3></div><div class="tblwrap"><table id="stAgari"></table></div></div>
+      <div class="sec"><div class="sec-head"><h3>馬体重の増減</h3></div><div class="tblwrap"><table id="stWeight"></table></div></div>
+    </div>
+    <div class="sec">
+      <div class="sec-head"><h3>騎手（直近1年・勝ち数順）</h3><span class="muted">「AIの予想」はtest期間にその騎手が乗った馬の勝率の合計。実際の勝ち数が多い騎手は、AIが評価しきれていない可能性があります</span></div>
+      <div class="tblwrap"><table id="stJockey"></table></div>
+    </div>
+    <div class="sec">
+      <div class="sec-head"><h3>調教師（直近1年・勝ち数順）</h3></div>
+      <div class="tblwrap"><table id="stTrainer"></table></div>
+    </div>
+  </section>

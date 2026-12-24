@@ -1,0 +1,24 @@
+  <!-- ===== calib ===== -->
+  <section id="tab-calib" hidden>
+    <h2>確率の精度</h2>
+    <p class="lead">「勝率30%」と出した馬が、本当に10頭に3頭くらい勝っているかを確かめます。点が斜めの線に乗っていれば、確率の数字をそのまま信じてよいということです。縦の線は95%の幅（数が少ないほど長くなる）です。</p>
+    <div class="tiles" id="calTiles"></div>
+    <div class="seg" role="group" aria-label="対象" style="margin-bottom:10px">
+      <button type="button" data-cal="test" aria-pressed="true">勝率（test期間）</button>
+      <button type="button" data-cal="test_top3" aria-pressed="false">3着内率（test期間）</button>
+      <button type="button" data-cal="live_win" aria-pressed="false">勝率（直近1か月）</button>
+      <button type="button" data-cal="live_top3" aria-pressed="false">3着内率（直近1か月）</button>
+    </div>
+    <div class="cal-grid">
+      <div class="sec chartbox" id="calChart"></div>
+      <div style="min-width:0"><div class="tblwrap"><table id="calTable"></table></div><p class="muted" id="calCaption" style="font-size:13px"></p></div>
+    </div>
+    <h3 style="margin-top:20px">条件ごとの成績（得意・苦手）</h3>
+    <p class="lead">test期間の、AIの1番手（勝率1位）の成績です。「確率のずれ」は予想と実際の差の平均で、小さいほど確率が正直です。</p>
+    <div class="tblwrap"><table id="bdTable"></table></div>
+    <h3 style="margin-top:20px">直近1か月の結果（外れも含めて全部）</h3>
+    <div class="tblwrap"><table id="dayTable"></table></div>
+    <h3 style="margin-top:20px">馬場バイアスを予想に入れるか</h3>
+    <div class="note" id="biasFitNote"></div>
+  </section>
+

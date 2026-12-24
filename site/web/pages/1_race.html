@@ -1,0 +1,60 @@
+  <!-- ===== race ===== -->
+  <section id="tab-race">
+    <div class="picker" role="group" aria-label="レースを選ぶ">
+      <div class="pk-row"><span class="pk-lab">開催日</span><div class="pk-opts" id="pkDay"></div></div>
+      <div class="pk-row"><span class="pk-lab">場所</span><div class="pk-opts" id="pkPlace"></div></div>
+      <div class="pk-row"><span class="pk-lab">レース</span><div class="pk-races" id="pkRace"></div></div>
+    </div>
+    <div class="note" id="dayNote" hidden style="margin-bottom:14px"></div>
+
+    <div class="sec" id="raceHead"></div>
+
+    <div class="sec">
+      <div class="sec-head"><h3>出走馬とAIの予想</h3><span class="muted">馬名を押すと分析ページへ、行を押すと下の着差のグラフに加わります</span><span class="spacer"></span>
+        <div class="seg" role="group" aria-label="並び順"><button type="button" data-sort="u" aria-pressed="true">馬番順</button><button type="button" data-sort="p3" aria-pressed="false">3着内率順</button><button type="button" data-sort="p" aria-pressed="false">勝率順</button><button type="button" data-sort="rank" aria-pressed="false">着順</button></div></div>
+      <div class="tblwrap"><table class="entries" id="entries"></table></div>
+      <p class="muted" style="font-size:12px;margin:4px 0 0">脚質は過去5走の位置取りの平均から。「近5走」は勝ち馬との差（上ほど勝ち馬に近い）。印はAIの3着内率の上位4頭（◎○▲△）。馬名の下はメモ（↑良い材料 ↓気になる材料 ・変化や条件）。レース前に分かる過去の成績から自動で書いた事実で、AIの予想の理由そのものではありません。</p>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h3>着差の推移</h3><span class="muted">直近10走と当日。上にあるほど勝ち馬に近く、0より上は勝ったレース（2着との差）。3秒以上は3秒の位置</span></div>
+      <div class="mg-chips" id="mgChips" role="group" aria-label="表示する馬（5頭まで）"></div>
+      <div class="chartbox" id="mgChart"></div>
+      <details class="more"><summary>表で見る</summary><div class="tblwrap"><table id="mgTable"></table></div></details>
+    </div>
+
+    <div class="sec" id="replaySec">
+      <div class="sec-head"><h3>展開の再現</h3><span class="muted">AIの読み（過去の位置取りから並びを予想、ゴールは3着内率の順）と実際（コーナー通過順とタイム差）</span></div>
+      <div class="rp-video" id="rpVideo" hidden>
+        <div class="rp-video-head"><span>実際の展開（3D・Unity）</span><span class="muted">コーナー通過順とタイム差から再現</span></div>
+        <video id="rpVideoEl" controls playsinline muted preload="metadata"></video>
+      </div>
+      <div class="rp-controls">
+        <button id="rpPlay" type="button">模式図を再生</button>
+        <input id="rpSlider" type="range" min="0" max="1000" value="0" aria-label="レースの進み">
+        <span class="phase" id="rpPhase">スタート</span>
+      </div>
+      <div class="grid2">
+        <div class="rp-pane"><h4>AIの読み <span class="muted">緑の縁＝◎○▲</span></h4><canvas id="cvPred" width="640" height="400"></canvas><div class="orders" id="ordPred"></div></div>
+        <div class="rp-pane"><h4>実際 <span class="muted" id="rpActNote"></span></h4><canvas id="cvAct" width="640" height="400"></canvas><div class="orders" id="ordAct"></div></div>
+      </div>
+      <details class="more"><summary>読みと実際のずれ（最後のコーナー）</summary><div class="tblwrap"><table id="rpDiff"></table></div></details>
+    </div>
+
+    <div class="grid2" id="afterSec">
+      <div class="sec">
+        <div class="sec-head"><h3>この日の馬場の傾向</h3></div>
+        <div id="biasSec"></div>
+      </div>
+      <div class="sec" id="loserSec">
+        <div class="sec-head"><h3>負けて強かった馬</h3><span class="muted">このレース</span></div>
+        <div id="raceLosers"></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h3>このコースの過去データ</h3><span class="muted" id="rcCourseN"></span></div>
+      <div id="rcBody"></div>
+    </div>
+  </section>
+

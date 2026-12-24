@@ -1,0 +1,35 @@
+/* race dossier */
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px;position:relative;min-width:0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:8px}
+.sec-head h3{margin:0}
+.sec-head .muted{font-size:13px}
+.rhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:start}
+@media (max-width:640px){.rhead{grid-template-columns:1fr}}
+.rh-eyebrow{font-size:13px;color:var(--muted)}
+.rh-title{font:28px/1.25 var(--f-display);margin:2px 0 8px;text-wrap:balance}
+.rh-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;align-items:center}
+.rh-meta dt{color:var(--muted);font-size:12px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px 14px;margin:12px 0 0}
+.facts div{min-width:0}
+.facts dt{font-size:12px;color:var(--muted)}
+.facts dd{margin:0;font-weight:500}
+.podium{display:grid;gap:6px;min-width:220px}
+.podium div{display:flex;align-items:center;gap:8px;font-size:14px}
+.podium .pos{font:15px var(--f-display);width:34px}
+.tblwrap{overflow-x:auto;margin:4px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;color:var(--muted);font-weight:500}
+td.r,th.r{text-align:right}
+.entries tbody tr{cursor:pointer}
+.entries tbody tr:hover{background:var(--sunk)}
+.entries tbody tr.on td:first-child{box-shadow:inset 3px 0 0 var(--sel,var(--ink))}
+.bar-in{display:inline-block;height:6px;border-radius:3px;background:var(--accent);vertical-align:middle;margin-left:6px}
+.spark{width:72px;height:22px;vertical-align:middle}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;padding:3px 12px;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.bias-box{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.bias-svg{width:96px;height:96px;flex:none}
